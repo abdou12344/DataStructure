@@ -1,0 +1,87 @@
+FUNCTION isOrtho(x , y  : ARRAY_OF INTEGER[]) : INTEGER
+VAR
+    result : INTEGER := 0;
+BEGIN
+
+    FOR i FROM 1 TO x.length STEP 1  DO
+        result := result + x[i] * y[i];
+    END_FOR
+
+    RETURN result ;
+END
+
+ALGORITHM Checkpoint
+VAR
+    t1  : ARRAY_OF INTEGER[] : [2,0];
+    t2  : ARRAY_OF INTEGER[] : [4,8];
+BEGIN
+    IF (t1.length <> t2.length AND t1.length < 2 AND t1.length >3) THEN
+        Write("Error")
+    ELSE
+        IF (isOrt(t1,t2) = 0) THEN
+            Write("Orth")
+        ELSE
+            Write("Not Ortho")
+        END_IF         
+    END_IF
+END
+
+
+PROCEDURE isOrtP(x , y  : ARRAY_OF INTEGER[])
+VAR
+    result : INTEGER := 0;
+BEGIN
+     FOR i FROM 1 TO x.length STEP 1  DO
+        result := result + x[i] * y[i];
+    END_FOR
+
+    IF (result = 0) THEN
+         Write("Orth")
+    ELSE
+         Write("Not Ortho")
+    END_IF 
+END
+
+ALGORITHM Checkpoint
+VAR
+    t1  : ARRAY_OF INTEGER[] : [2,0];
+    t2  : ARRAY_OF INTEGER[] : [4,8];
+BEGIN
+    IF (t1.length <> t2.length AND t1.length < 2 AND t1.length >3) THEN
+        Write("Error")
+    ELSE
+         isOrtP(t1, t2)      
+    END_IF
+END
+
+
+
+
+PROCEDURE isOrtP(x , y  : ARRAY_OF INTEGER[] , VAR result : INTEGER)
+VAR
+  
+BEGIN
+     FOR i FROM 1 TO x.length STEP 1  DO
+        result := result + x[i] * y[i];
+    END_FOR
+
+END
+
+ALGORITHM Checkpoint
+VAR
+    t1  : ARRAY_OF INTEGER[] : [2,0];
+    t2  : ARRAY_OF INTEGER[] : [4,8];
+    sadok : INTEGER := 0;
+BEGIN
+    IF (t1.length <> t2.length AND t1.length < 2 AND t1.length >3) THEN
+        Write("Error")
+    ELSE
+         isOrtP(t1, t2, sadok)     
+
+         IF (sadok = 0) THEN
+         Write("Orth")
+        ELSE
+            Write("Not Ortho")
+        END_IF  
+    END_IF
+END

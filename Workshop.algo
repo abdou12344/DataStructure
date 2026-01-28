@@ -1,0 +1,35 @@
+FUNCTION Somme(a : INTEGER, b : INTEGER) : INTEGER
+VAR
+    sum : INTEGER := 0;
+BEGIN
+    sum := a + b;
+    RETURN sum ;
+END
+
+
+ALGORITHM SommePrincipal
+VAR
+    x : INTEGER := 9;
+    y : INTEGER := 10;
+    result : INTEGER;
+BEGIN
+    result := Somme(x,y);
+    Write( result )
+END
+
+
+FUNCTION SayHello(a : STRING) : STRING
+VAR
+    var result : STRING := ""
+BEGIN
+    result := a + "s"
+    RETURN("Bonjour", result) ;
+END
+
+ALGORITHM HelloPrincipal
+VAR
+    
+BEGIN
+    Write(SayHello("Dhia"))
+    Write(SayHello("Sadok"))
+END

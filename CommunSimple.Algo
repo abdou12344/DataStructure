@@ -1,0 +1,17 @@
+ALGORITHM CommunSimple
+VAR
+ a : ARRAY_OF INTEGER[];
+ b: ARRAY_OF INTEGER[];
+ i,j,s =INTEGER := 0 
+BEGIN
+
+    FOR i FROM 1 TO a.length STEP 1  DO
+      FOR j FROM 1 TO b.length STEP 1  DO
+          IF (a[i]=b[j]) THEN
+              s=s+a[i]*2
+          END_IF
+      END_FOR
+    END_FOR
+
+    Write ("la somme est",s)
+END
